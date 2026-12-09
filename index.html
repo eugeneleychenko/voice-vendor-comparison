@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voice agent vendors: US-only processing compared</title>
+<style>
+  :root {
+    --ink: #1a1d21; --muted: #5d6570; --line: #e3e6ea; --bg: #fafbfc; --card: #fff;
+    --good: #e6f4ea; --good-ink: #1e6b34; --mid: #fff6e0; --mid-ink: #7a5600;
+    --bad: #fdecea; --bad-ink: #9b2c22; --na: #f1f3f5; --accent: #2b5fd9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1320px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  .verdict { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 18px 22px; }
+  .verdict p { margin: 0 0 8px; } .verdict p:last-child { margin: 0; }
+  .verdict ul { margin: 6px 0 0; padding-left: 20px; }
+  .tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1100px; }
+  th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  thead th { position: sticky; top: 0; background: #f4f6f8; font-size: 13px; border-bottom: 2px solid var(--line); }
+  thead th small { display: block; font-weight: 400; color: var(--muted); }
+  tbody th { width: 170px; font-size: 13px; background: #fbfcfd; position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--line); }
+  td.g { background: var(--good); } td.m { background: var(--mid); } td.b { background: var(--bad); } td.n { background: var(--na); color: var(--muted); }
+  td b { display: block; font-size: 13px; }
+  td.g b { color: var(--good-ink); } td.m b { color: var(--mid-ink); } td.b b { color: var(--bad-ink); }
+  sup a { color: var(--accent); text-decoration: none; font-size: 11px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); }
+  .legend .lg::before { background: var(--good); } .legend .lm::before { background: var(--mid); } .legend .lb::before { background: var(--bad); } .legend .ln::before { background: var(--na); }
+  ol.notes { font-size: 13px; color: #33393f; padding-left: 26px; }
+  ol.notes li { margin-bottom: 8px; } ol.notes a { color: var(--accent); word-break: break-all; }
+  .caveats li { margin-bottom: 4px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice agent vendors: US-only processing compared</h1>
+  <p class="sub">For a phone voice coach that must keep call content inside the United States. Sources read 8 December 2026. Cost figures are estimates at about 150 calls a month of about 15 minutes each (2,250 minutes).</p>
+
+  <div class="verdict">
+    <p><strong>Bottom line.</strong> No alternative beats ElevenLabs Enterprise on risk: it is the only option with no rebuild and no change of voice or model. Two alternatives are far cheaper to run, but both need a rebuild.</p>
+    <ul>
+      <li><strong>Lowest paperwork risk if we switch:</strong> build on our own AWS. US-only is already in the standard AWS contract, and every part is FedRAMP Moderate. About 30–40 person-days.</li>
+      <li><strong>Cheapest switch:</strong> Deepgram Voice Agent. Nearly a drop-in, about 18–25 person-days, but its US-only promise is in its docs, not yet seen in a contract.</li>
+      <li><strong>When switching pays:</strong> only if the Enterprise quote is around $40k a year or more, or the annual lock-in is unacceptable. Year 1 at about $1,000 per person-day: Deepgram ≈ $22k, AWS-native ≈ $37k, against Enterprise's reported $25k–65k a year. From year 2 both alternatives cost about $2k a year to run.</li>
+    </ul>
+  </div>
+
+  <h2>Features by provider</h2>
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>ElevenLabs Pro<small>what we run today</small></th>
+        <th>ElevenLabs Enterprise</th>
+        <th>Vapi<small>Core / Pro plans</small></th>
+        <th>Deepgram Voice Agent<small>+ our AWS Bedrock model</small></th>
+        <th>Build on our AWS<small>Pipecat + Transcribe, Bedrock, Polly</small></th>
+        <th>Azure OpenAI Realtime<small>US Data Zone</small></th>
+        <th>Bland</th>
+        <th>Retell</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>US-only processing, in writing</th>
+        <td class="b"><b>No</b>Docs only. Non-Enterprise data "may be processed in the US, EU, or Singapore."<sup><a href="#n1">1</a></sup></td>
+        <td class="g"><b>Yes</b>US storage and processing in the Enterprise DPA, confirmed in writing by ElevenLabs sales (Nov 2026).</td>
+        <td class="b"><b>Not on cheap plans</b>Residency depends on "the Service tier selected."<sup><a href="#n5">5</a></sup> Infrastructure is "US/EU."<sup><a href="#n7">7</a></sup></td>
+        <td class="m"><b>Docs only</b>US address plus opt-out gives a "full in-region guarantee."<sup><a href="#n14">14</a></sup> Not yet seen in its DPA.</td>
+        <td class="g"><b>Yes, any account</b>AWS "will not … move Your Content from the AWS regions selected by you."<sup><a href="#n17">17</a></sup></td>
+        <td class="m"><b>Docs + Microsoft DPA</b>Prompts "may be processed anywhere within the United States."<sup><a href="#n20">20</a></sup></td>
+        <td class="b"><b>Enterprise only</b>Data residency listed under Enterprise.<sup><a href="#n22">22</a></sup></td>
+        <td class="b"><b>No</b>DPA allows transfer "globally."<sup><a href="#n24">24</a></sup></td>
+      </tr>
+      <tr>
+        <th>Plan needed for that</th>
+        <td class="n">Not available</td>
+        <td class="m">Enterprise (annual contract)</td>
+        <td class="m">Likely Premier (price on request)<sup><a href="#n6">6</a></sup></td>
+        <td class="g">Pay-as-you-go, same price<sup><a href="#n15">15</a></sup></td>
+        <td class="g">Standard AWS account (CEO already has one)</td>
+        <td class="g">Pay-as-you-go</td>
+        <td class="m">Enterprise (custom price)</td>
+        <td class="n">Not offered</td>
+      </tr>
+      <tr>
+        <th>Forced processing we can't turn off</th>
+        <td class="b"><b>Yes</b>After-call summary runs on Google Gemini; can't be turned off or moved on Pro.<sup><a href="#n2">2</a></sup></td>
+        <td class="m"><b>Unconfirmed</b>Summary still Gemini; Zero Retention deletes most data. Need to ask whether it can be switched off.</td>
+        <td class="g"><b>No</b>Summary can be disabled.<sup><a href="#n8">8</a></sup></td>
+        <td class="m"><b>Opt-out needed</b>Requests kept for model training by default, which can leave the US; per-request opt-out stops it.<sup><a href="#n14">14</a></sup></td>
+        <td class="m"><b>One setting</b>Transcribe/Polly may store content elsewhere for training until an opt-out policy is set.<sup><a href="#n18">18</a></sup></td>
+        <td class="m"><b>Abuse review</b>Flagged prompts stored in-region for human review.<sup><a href="#n20">20</a></sup></td>
+        <td class="n">Runs only its own models</td>
+        <td class="n">Not checked</td>
+      </tr>
+      <tr>
+        <th>Zero retention</th>
+        <td class="b"><b>No</b>Enterprise only.<sup><a href="#n3">3</a></sup></td>
+        <td class="g"><b>Yes</b>Zero Retention Mode.<sup><a href="#n3">3</a></sup></td>
+        <td class="g"><b>Yes</b>Included from $29/mo Core.<sup><a href="#n9">9</a></sup><sup><a href="#n10">10</a></sup></td>
+        <td class="g"><b>Yes</b>Any plan, with the opt-out.<sup><a href="#n14">14</a></sup></td>
+        <td class="g"><b>Yes</b>Bedrock stores nothing for Nemotron / Claude.<sup><a href="#n19">19</a></sup></td>
+        <td class="g"><b>Audio not stored</b><sup><a href="#n20">20</a></sup></td>
+        <td class="n">Docs silent</td>
+        <td class="n">Not checked</td>
+      </tr>
+      <tr>
+        <th>FedRAMP</th>
+        <td class="n">Reported listing; scope unconfirmed</td>
+        <td class="n">Reported listing (possibly Zero Retention only); unconfirmed</td>
+        <td class="b"><b>None found</b>SOC 2, HIPAA, PCI.<sup><a href="#n11">11</a></sup></td>
+        <td class="b"><b>None found</b></td>
+        <td class="g"><b>Moderate</b>Bedrock, EC2, Transcribe, Polly in us-east-1.<sup><a href="#n21">21</a></sup></td>
+        <td class="m">Not in Azure Government;<sup><a href="#n23">23</a></sup> commercial scope unconfirmed</td>
+        <td class="g"><b>Moderate</b> (per FedRAMP marketplace)</td>
+        <td class="n">Not checked</td>
+      </tr>
+      <tr>
+        <th>Fits our phone setup (Twilio → our server)</th>
+        <td class="g">In use</td>
+        <td class="g">In use</td>
+        <td class="g"><b>Good</b>Same phone-audio format over a websocket.<sup><a href="#n12">12</a></sup></td>
+        <td class="g"><b>Near drop-in</b>Same audio format, tool calls, Bedrock as model.<sup><a href="#n16">16</a></sup></td>
+        <td class="m"><b>We build it</b>Open-source orchestration on our server.</td>
+        <td class="m"><b>Rework</b>Phone audio must be converted to 24 kHz.</td>
+        <td class="b"><b>Big change</b>Calls move to SIP or Bland's Twilio link.</td>
+        <td class="n">Not pursued</td>
+      </tr>
+      <tr>
+        <th>Keeps current voice and model</th>
+        <td class="g">Yes</td>
+        <td class="g">Yes</td>
+        <td class="b">No: new model (via our Bedrock) and new voices</td>
+        <td class="b">No: new voices; model via our Bedrock</td>
+        <td class="b">No: Amazon voices (weaker); Nemotron available on Bedrock<sup><a href="#n21">21</a></sup></td>
+        <td class="b">No: OpenAI model and voices</td>
+        <td class="b">No: Bland's own models</td>
+        <td class="n">—</td>
+      </tr>
+      <tr>
+        <th>Build effort (person-days)</th>
+        <td class="g">0</td>
+        <td class="g">~0 (small change to how audio is collected under Zero Retention)</td>
+        <td class="m">22–30</td>
+        <td class="m">18–25</td>
+        <td class="b">30–40</td>
+        <td class="m">22–30</td>
+        <td class="b">More than Vapi</td>
+        <td class="n">—</td>
+      </tr>
+      <tr>
+        <th>Running cost / month (estimate)</th>
+        <td class="n">Current plan</td>
+        <td class="b">Reported $25k–65k a year (≈ $2,100–5,400/mo), unofficial<sup><a href="#n4">4</a></sup></td>
+        <td class="g">~$230–330 ($0.05/min platform fee + providers)<sup><a href="#n10">10</a></sup></td>
+        <td class="g">~$150–210 ($0.065/min with own model)<sup><a href="#n15">15</a></sup></td>
+        <td class="g">~$100–200</td>
+        <td class="m">Unconfirmed, ~$200–700</td>
+        <td class="m">Custom</td>
+        <td class="n">—</td>
+      </tr>
+      <tr>
+        <th>Other notes</th>
+        <td class="n">US-only address and US-hosted model already in place</td>
+        <td class="n">Ask: monthly billing? opt-out clause? can the Gemini summary be switched off?</td>
+        <td class="n">End-of-call report sent once, no retries by default;<sup><a href="#n13">13</a></sup> DPA behind a request form<sup><a href="#n11">11</a></sup></td>
+        <td class="n">Ask: is the US promise in the DPA on pay-as-you-go?</td>
+        <td class="n">Nova Sonic (AWS speech-to-speech) is cheaper still but not on the FedRAMP model list and drops connections every 8 min</td>
+        <td class="n">Assumes no existing Azure contract</td>
+        <td class="n">Start plan $0.14/min has no data residency<sup><a href="#n22">22</a></sup></td>
+        <td class="n">OpenAI direct (residency by sales approval<sup><a href="#n25">25</a></sup>) and Telnyx (FedRAMP in progress) also ruled out</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="legend"><span class="lg">Meets the need</span><span class="lm">Partly / with a condition</span><span class="lb">Does not meet it</span><span class="ln">Not applicable / not confirmed</span></div>
+
+  <h2>Still unconfirmed</h2>
+  <ul class="caveats">
+    <li>Whether ElevenLabs Enterprise lets the Gemini after-call summary be switched off.</li>
+    <li>Whether Deepgram's US-only promise is in its DPA on pay-as-you-go.</li>
+    <li>Whether Vapi's residency clause applies to a US organisation on Core or Pro (its DPA is behind a request form).</li>
+    <li>The ElevenLabs and Bland FedRAMP listings and their exact scope.</li>
+    <li>AWS speech pricing, Azure Realtime pricing, and how Amazon Polly voices sound on phone audio.</li>
+    <li>All effort and cost figures are estimates, not quotes.</li>
+  </ul>
+
+  <h2>Sources (read 8 December 2026)</h2>
+  <ol class="notes">
+    <li id="n1">ElevenLabs sub-processors: "For non-Enterprise plan customers, customer data may be processed in the US, EU, or Singapore for latency and service performance purposes." <a href="https://compliance.elevenlabs.io/subprocessors">compliance.elevenlabs.io/subprocessors</a></li>
+    <li id="n2">ElevenLabs agent settings: the after-call analysis model accepts only Gemini models; hosted and custom models are rejected as "not supported for analysis" (tested on our account, Nov 2026). ElevenLabs sales confirmed in writing it cannot be turned off or switched on Pro.</li>
+    <li id="n3">ElevenLabs Zero Retention Mode: "Enterprise customers can use Zero Retention Mode." <a href="https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode">elevenlabs.io/docs/…/zero-retention-mode</a></li>
+    <li id="n4">Reported, not official: Vendr's median ElevenLabs contract ~$64.7k/yr (all products); SpendHound reports an average Enterprise plan of ~$31.2k.</li>
+    <li id="n5">Vapi Terms of Service (updated 14 Sep 2026): "Depending on the Service tier selected, you may have access to one or more of the following data management features: Data residency …" <a href="https://vapi.ai/terms-of-service">vapi.ai/terms-of-service</a></li>
+    <li id="n6">Vapi EU region: "Vapi's EU region is available only with the Premier Success Package. Contact sales to discuss EU access." <a href="https://docs.vapi.ai/security-and-privacy/eu-region">docs.vapi.ai/security-and-privacy/eu-region</a></li>
+    <li id="n7">Vapi data flow: "Orchestration models run on Vapi's US/EU infrastructure (data is ephemeral). System logs remain on Vapi infrastructure." <a href="https://docs.vapi.ai/security-and-privacy/data-flow">docs.vapi.ai/security-and-privacy/data-flow</a></li>
+    <li id="n8">Vapi call analysis: summary prompt "Disable: { "summaryPrompt": "" }". <a href="https://docs.vapi.ai/assistants/call-analysis">docs.vapi.ai/assistants/call-analysis</a></li>
+    <li id="n9">Vapi Zero Data Retention: not retained — "Recordings, transcripts, messages, summaries, and detailed call logs"; retained — "Call history, cost, latency, billing, and usage metadata." <a href="https://docs.vapi.ai/security-and-privacy/zero-data-retention">docs.vapi.ai/security-and-privacy/zero-data-retention</a></li>
+    <li id="n10">Vapi pricing: "Pre-paid, $0.05/min Vapi hosting. Models pass-through at cost." Core "$29 / month … ZDR included." Pro "$999/mo minimum." HIPAA add-on "$2,000." <a href="https://vapi.ai/pricing">vapi.ai/pricing</a></li>
+    <li id="n11">Vapi Trust Center: "CCPA, GDPR, HIPAA, SOC 2, PCI DSS v4.0.1, SOC 3"; security documents on request. <a href="https://security.vapi.ai">security.vapi.ai</a></li>
+    <li id="n12">Vapi WebSocket transport: <code>"provider": "vapi.websocket"</code>, <code>"format": "mulaw"</code>, <code>"sampleRate": 8000</code>. <a href="https://docs.vapi.ai/calls/websocket-transport">docs.vapi.ai/calls/websocket-transport</a></li>
+    <li id="n13">Vapi end-of-call report: "By default, Vapi sends the report once and doesn't retry." <a href="https://docs.vapi.ai/server-url/end-of-call-report">docs.vapi.ai/server-url/end-of-call-report</a></li>
+    <li id="n14">Deepgram, Your data: "A full in-region guarantee requires both a regional endpoint and <code>mip_opt_out=true</code>." By default "Deepgram retains them. Retained data may be processed outside your region for model improvement." <a href="https://developers.deepgram.com/trust-security/your-data">developers.deepgram.com/trust-security/your-data</a></li>
+    <li id="n15">Deepgram regional endpoints: "same API keys, SDKs, and pricing." <a href="https://developers.deepgram.com/reference/regional-endpoints">developers.deepgram.com/reference/regional-endpoints</a>. Pricing: Voice Agent with own model $0.065/min. <a href="https://deepgram.com/pricing">deepgram.com/pricing</a></li>
+    <li id="n16">Deepgram + Twilio: <code>"encoding": "mulaw", "sample_rate": 8000</code>. <a href="https://developers.deepgram.com/docs/twilio-and-deepgram-voice-agent">developers.deepgram.com/docs/twilio-and-deepgram-voice-agent</a>. Bedrock as the agent model: <a href="https://developers.deepgram.com/docs/voice-agent-llm-models">developers.deepgram.com/docs/voice-agent-llm-models</a></li>
+    <li id="n17">AWS Customer Agreement §1.4: "We will not (a) disclose Your Content to any government or third party or (b) move Your Content from the AWS regions selected by you; except … as necessary to comply with the law or a binding order of a governmental body." <a href="https://aws.amazon.com/agreement/">aws.amazon.com/agreement</a></li>
+    <li id="n18">AWS Service Terms §50.3 (Polly, Transcribe): AWS "may store such AI Content in an AWS region outside …"; "You may instruct AWS not to … by configuring an AI services opt-out policy." <a href="https://aws.amazon.com/service-terms/">aws.amazon.com/service-terms</a></li>
+    <li id="n19">Amazon Bedrock abuse detection: inputs and outputs kept only for OpenAI models and Claude Fable. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html">docs.aws.amazon.com/bedrock/…/abuse-detection.html</a></li>
+    <li id="n20">Azure OpenAI data privacy: prompts "may be processed anywhere within the United States"; "GPT Realtime API … doesn't store any input audio data"; abuse-review data "stored in the Azure geography where the customer's Foundry resource is deployed." <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy">learn.microsoft.com/…/data-privacy</a></li>
+    <li id="n21">AWS FedRAMP services in scope (Bedrock, EC2, Polly, Transcribe: "FedRAMP Class C (formerly Moderate baseline)"): <a href="https://aws.amazon.com/compliance/services-in-scope/FedRAMP/">aws.amazon.com/compliance/services-in-scope/FedRAMP</a>. Bedrock models in scope (Nvidia Nemotron, Claude Haiku/Sonnet): <a href="https://aws.amazon.com/compliance/services-in-scope/FedRAMP/amazon-bedrock-models">…/amazon-bedrock-models</a></li>
+    <li id="n22">Bland pricing: Enterprise includes "BAA, SSO, data residency"; Start plan $0.14/min. <a href="https://www.bland.ai/pricing">bland.ai/pricing</a></li>
+    <li id="n23">Azure Government model list (no realtime models): <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-gov">learn.microsoft.com/…/models-sold-directly-by-azure-gov</a></li>
+    <li id="n24">Retell DPA §11.1: "may Process and transfer Customer Personal Data globally." <a href="https://retellai.com/legal/data-processing-addendum">retellai.com/legal/data-processing-addendum</a></li>
+    <li id="n25">OpenAI data residency: "Contact sales to discuss your data residency needs and become eligible." <a href="https://developers.openai.com/api/docs/guides/data-residency">developers.openai.com/…/data-residency</a></li>
+  </ol>
+
+  <footer>Prepared by Atherial, 9 December 2026. Effort and cost figures are estimates; vendor terms change, so re-check before relying on them.</footer>
+</main>
+</body>
+</html>
